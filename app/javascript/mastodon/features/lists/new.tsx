@@ -118,6 +118,10 @@ const NewList: React.FC<{ list?: List | null }> = ({ list }) => {
   );
 
   const handleSubmit = useCallback(() => {
+    if (submitting) {
+      return;
+    }
+
     setSubmitting(true);
 
     if (id) {
@@ -150,7 +154,16 @@ const NewList: React.FC<{ list?: List | null }> = ({ list }) => {
         return '';
       });
     }
-  }, [history, dispatch, setSubmitting, id, title, exclusive, repliesPolicy]);
+  }, [
+    history,
+    dispatch,
+    setSubmitting,
+    submitting,
+    id,
+    title,
+    exclusive,
+    repliesPolicy,
+  ]);
 
   return (
     <form className='simple_form app-form' onSubmit={handleSubmit}>
@@ -233,7 +246,7 @@ const NewList: React.FC<{ list?: List | null }> = ({ list }) => {
       </div>
 
       <div className='actions'>
-        <button className='button' type='submit'>
+        <button className='button' type='submit' disabled={submitting}>
           {submitting ? (
             <LoadingIndicator />
           ) : id ? (
