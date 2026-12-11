@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { FormattedMessage, useIntl } from 'react-intl';
 
@@ -109,9 +109,17 @@ export const CollectionDetails: React.FC = () => {
   const accountId = useCurrentAccountId();
   const { acct: currentUserName } = useAccount(accountId) ?? {};
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleSubmit: React.SubmitEventHandler = useCallback(
     (e) => {
       e.preventDefault();
+
+      if (isSubmitting) {
+        return;
+      }
+
+      setIsSubmitting(true);
 
       if (id) {
         const payload: ApiUpdateCollectionPayload = {
@@ -125,6 +133,7 @@ export const CollectionDetails: React.FC = () => {
         };
 
         void dispatch(updateCollection({ payload })).then(() => {
+          setIsSubmitting(false);
           history.goBack();
         });
       } else {
@@ -147,6 +156,7 @@ export const CollectionDetails: React.FC = () => {
             payload,
           }),
         ).then((result) => {
+          setIsSubmitting(false);
           if (isFulfilled(result)) {
             history.replace(`/@${currentUserName}/collections`);
             history.push(getCollectionPath(result.payload.collection.id), {
@@ -157,6 +167,7 @@ export const CollectionDetails: React.FC = () => {
       }
     },
     [
+      isSubmitting,
       id,
       name,
       description,
@@ -299,7 +310,7 @@ export const CollectionDetails: React.FC = () => {
       </FormStack>
 
       <div className={classes.stickyFooter}>
-        <Button type='submit'>
+        <Button type='submit' loading={isSubmitting}>
           {id ? (
             <FormattedMessage id='lists.save' defaultMessage='Save' />
           ) : (
