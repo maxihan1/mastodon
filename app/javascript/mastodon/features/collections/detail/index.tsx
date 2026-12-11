@@ -201,9 +201,17 @@ const CollectionHeader: React.FC<{
     if (isNewCollection) {
       // Replace with current pathname to clear `newCollection` state
       history.replace(location.pathname);
-      openShareModal();
+      dispatch(
+        openModal({
+          modalType: 'SHARE_COLLECTION',
+          modalProps: {
+            collection,
+            isNew: true,
+          },
+        }),
+      );
     }
-  }, [history, openShareModal, isNewCollection, location.pathname]);
+  }, [history, collection, dispatch, isNewCollection, location.pathname]);
 
   const hasPendingAccounts = items.some((item) => item.state === 'pending');
 
