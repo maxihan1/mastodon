@@ -8,6 +8,7 @@ class AddAccountToCollectionService
     @account = account
 
     raise Mastodon::NotPermittedError, I18n.t('accounts.errors.cannot_be_added_to_collections') unless AccountPolicy.new(@collection.account, @account).feature?
+    raise Mastodon::ValidationError, I18n.t('activerecord.errors.models.collection.attributes.collection_items.too_many', count: Collection::MAX_ITEMS) if @collection.collection_items.pending_or_accepted.count >= Collection::MAX_ITEMS
 
     @collection_item = create_collection_item
 
