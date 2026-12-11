@@ -2,8 +2,6 @@ import { useCallback } from 'react';
 
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
-import { useLocation } from 'react-router';
-
 import { NavigationFocusTarget } from '@/mastodon/components/navigation_focus_target';
 import { me } from '@/mastodon/initial_state';
 import CloseIcon from '@/material-icons/400-24px/close.svg?react';
@@ -37,12 +35,11 @@ const messages = defineMessages({
 
 export const CollectionShareModal: React.FC<{
   collection: ApiCollectionJSON;
+  isNew?: boolean;
   onClose: () => void;
-}> = ({ collection, onClose }) => {
+}> = ({ collection, isNew = false, onClose }) => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
-  const location = useLocation<{ newCollection?: boolean } | undefined>();
-  const isNew = !!location.state?.newCollection;
   const isOwnCollection = collection.account_id === me;
 
   const collectionLink = collection.url;
