@@ -15,7 +15,13 @@ class DomainValidator < ActiveModel::EachValidator
         next if domain.blank?
       end
 
-      record.errors.add(attribute, value.is_a?(Enumerable) ? :invalid_domain_on_line : :invalid, value: domain) unless compliant?(domain)
+      next if compliant?(domain)
+
+      if value.is_a?(Enumerable)
+        record.errors.add(attribute, :invalid_domain_on_line, value: domain)
+      else
+        record.errors.add(attribute, :invalid, value: domain, message: I18n.t('activerecord.errors.attributes.domain.invalid'))
+      end
     end
   end
 
