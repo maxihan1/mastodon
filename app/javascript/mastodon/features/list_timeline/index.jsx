@@ -126,7 +126,7 @@ class ListTimeline extends PureComponent {
           </div>
         </Column>
       );
-    } else if (list === false) {
+    } else if (list === null) {
       return (
         <BundleColumnError multiColumn={multiColumn} errorType='routing' />
       );
