@@ -46,7 +46,7 @@ class CustomEmoji < ApplicationRecord
 
   normalizes :domain, with: ->(domain) { domain.downcase.strip }
 
-  validates_attachment :image, content_type: { content_type: IMAGE_MIME_TYPES }, presence: true, size: { less_than: LIMIT }
+  validates_attachment :image, content_type: { content_type: IMAGE_MIME_TYPES }, presence: true, size: { less_than_or_equal_to: LIMIT }
   validates :shortcode, uniqueness: { scope: :domain }, format: { with: SHORTCODE_ONLY_RE }, length: { minimum: MINIMUM_SHORTCODE_SIZE, maximum: MAX_FEDERATED_SHORTCODE_SIZE }
   validates :shortcode, length: { maximum: MAX_SHORTCODE_SIZE }, if: :local?
 
