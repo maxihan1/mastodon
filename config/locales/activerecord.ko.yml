@@ -81,3 +81,5 @@ ko:
           attributes:
             events:
               invalid_permissions: 권한이 없는 이벤트를 포함할 수는 없습니다
+            url:
+              invalid: 올바른 URL이 아닙니다
